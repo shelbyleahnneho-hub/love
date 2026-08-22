@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Baby</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: "Poppins", Arial, sans-serif;
+
+        /* YOUR PHOTO BACKGROUND */
+        background-image:
+            linear-gradient(
+                rgba(255, 220, 235, 0.72),
+                rgba(255, 240, 246, 0.84)
+            ),
+            url("photo6.jpg");
+
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+
+        color: #5c3043;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    /* FLOATING SPARKLES */
+
+    .sparkle {
+        position: fixed;
+        bottom: -30px;
+        font-size: 18px;
+        animation: floatUp linear infinite;
+        opacity: 0.5;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 0;
+        }
+
+        20% {
+            opacity: 0.6;
+        }
+
+        100% {
+            transform: translateY(-110vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    /* OPENING SCREEN */
+
+    #welcome {
+        position: fixed;
+        inset: 0;
+
+        background-image:
+            linear-gradient(
+                rgba(255, 182, 210, 0.78),
+                rgba(255, 230, 240, 0.88)
+            ),
+            url("photo6.jpg");
+
+        background-size: cover;
+        background-position: center;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+
+        z-index: 100;
+        transition: 1s ease;
+        padding: 25px;
+    }
+
+    .welcome-box {
+        background: rgba(255, 255, 255, 0.82);
+        padding: 40px 30px;
+        border-radius: 30px;
+
+        box-shadow:
+            0 15px 40px rgba(150, 50, 90, 0.2);
+
+        max-width: 520px;
+        animation: appear 1.2s ease;
+    }
+
+    @keyframes appear {
+        from {
+            opacity: 0;
+            transform: scale(0.85);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .welcome-box h1 {
+        font-family: Georgia, serif;
+        font-size: 42px;
+        color: #b83267;
+        margin-bottom: 18px;
+    }
+
+    .welcome-box p {
+        font-size: 16px;
+        margin-bottom: 25px;
+        line-height: 1.8;
+    }
+
+    .open-btn {
+        border: none;
+        padding: 14px 28px;
+        border-radius: 30px;
+
+        background: #d94f82;
+        color: white;
+
+        font-size: 16px;
+        cursor: pointer;
+
+        transition: 0.3s;
+
+        box-shadow:
+            0 7px 20px rgba(190, 60, 110, 0.3);
+    }
+
+    .open-btn:hover {
+        transform: scale(1.07);
+        background: #c43f70;
+    }
+
+    /* MAIN WEBSITE */
+
+    main {
+        position: relative;
+        z-index: 1;
+
+        max-width: 850px;
+        margin: auto;
+
+        padding: 60px 20px;
+    }
+
+    .title {
+        text-align: center;
+        margin-bottom: 45px;
+    }
+
+    .title .small {
+        font-size: 15px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+
+        color: #a84a6f;
+    }
+
+    .title h1 {
+        font-family: Georgia, serif;
+
+        font-size: clamp(42px, 9vw, 75px);
+
+        color: #a9285c;
+
+        margin: 10px 0;
+    }
+
+    .title p {
+        font-size: 17px;
+    }
+
+    /* LETTER */
+
+    .letter {
+        background: rgba(255, 255, 255, 0.88);
+
+        border-radius: 30px;
+
+        padding: 40px;
+
+        box-shadow:
+            0 15px 45px rgba(150, 50, 90, 0.15);
+
+        line-height: 1.9;
+
+        margin-bottom: 30px;
+
+        border:
+            1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .letter h2 {
+        font-family: Georgia, serif;
+
+        text-align: center;
+
+        font-size: 30px;
+
+        color: #b83267;
+
+        margin-bottom: 25px;
+    }
+
+    .letter p {
+        margin-bottom: 20px;
+
+        font-size: 16px;
+    }
+
+    .highlight {
+        color: #c52f68;
+
+        font-weight: bold;
+    }
+
+    /* SECRET MESSAGE */
+
+    .special {
+        text-align: center;
+
+        background: rgba(255, 255, 255, 0.86);
+
+        padding: 35px 25px;
+
+        border-radius: 30px;
+
+        box-shadow:
+            0 10px 35px rgba(150, 50, 90, 0.12);
+    }
+
+    .special h2 {
+        font-family: Georgia, serif;
+
+        color: #a9285c;
+
+        margin-bottom: 12px;
+    }
+
+    .special p {
+        margin-bottom: 20px;
+
+        line-height: 1.7;
+    }
+
+    .secret-btn {
+        border: none;
+
+        background: #e76a97;
+
+        color: white;
+
+        padding: 13px 25px;
+
+        border-radius: 25px;
+
+        cursor: pointer;
+
+        font-size: 15px;
+
+        transition: 0.3s;
+    }
+
+    .secret-btn:hover {
+        transform:
+            scale(1.05)
+            rotate(-2deg);
+
+        background: #d95788;
+    }
+
+    #secret {
+        display: none;
+
+        margin-top: 25px;
+
+        padding: 25px;
+
+        background: #ffe1ec;
+
+        border-radius: 20px;
+
+        animation: fadeIn 0.7s ease;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* BIG ENDING */
+
+    .ilabyuu {
+        font-family: Georgia, serif;
+
+        color: #b83267;
+
+        font-weight: bold;
+
+        margin-top: 28px;
+
+        animation: pulse 1.5s infinite;
+
+        line-height: 1.15;
+
+        text-align: center;
+    }
+
+    .ilabyuu .first-line {
+        display: block;
+
+        font-size:
+            clamp(20px, 7vw, 42px);
+
+        white-space: nowrap;
+    }
+
+    .ilabyuu .second-line {
+        display: block;
+
+        font-size:
+            clamp(30px, 9vw, 50px);
+
+        margin-top: 5px;
+
+        white-space: nowrap;
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.04);
+        }
+    }
+
+    /* FOOTER */
+
+    footer {
+        text-align: center;
+
+        padding:
+            30px
+            20px
+            50px;
+
+        color: #8b4a64;
+
+        position: relative;
+
+        z-index: 1;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 600px) {
+
+        body {
+            background-attachment: scroll;
+        }
+
+        #welcome {
+            background-attachment: scroll;
+        }
+
+        .welcome-box {
+            padding: 35px 22px;
+        }
+
+        .welcome-box h1 {
+            font-size: 34px;
+        }
+
+        .welcome-box p {
+            font-size: 15px;
+        }
+
+        .letter {
+            padding: 27px 22px;
+        }
+
+        .letter p {
+            font-size: 15px;
+        }
+
+        main {
+            padding-top: 40px;
+        }
+
+        .special {
+            padding: 30px 18px;
+        }
+
+        .ilabyuu .first-line {
+            font-size: 19px;
+        }
+
+        .ilabyuu .second-line {
+            font-size: 32px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- ================================= -->
+<!-- OPENING SCREEN -->
+<!-- ================================= -->
+
+<div id="welcome">
+
+    <div class="welcome-box">
+
+        <div style="font-size:50px;">
+            💌
+        </div>
+
+        <h1>
+            For My Baby
+        </h1>
+
+        <p>
+            Since I can't make you a handmade letter,
+            I made this instead. This will be my little
+            entry of my love for you—a place where I can
+            put into words all the things I sometimes
+            struggle to say.
+
+            <br><br>
+
+            I hope that as you read this, you'll feel
+            even just a little bit of how much I love
+            and appreciate you, baby.
+        </p>
+
+        <button
+            class="open-btn"
+            onclick="openLetter()"
+        >
+            Open my letter
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- FLOATING SPARKLES -->
+<!-- ================================= -->
+
+<div
+    class="sparkle"
+    style="left:5%; animation-duration:9s;"
+>
+    ✦
+</div>
+
+<div
+    class="sparkle"
+    style="left:15%; animation-duration:12s; animation-delay:2s;"
+>
+    ✧
+</div>
+
+<div
+    class="sparkle"
+    style="left:27%; animation-duration:10s; animation-delay:4s;"
+>
+    ✦
+</div>
+
+<div
+    class="sparkle"
+    style="left:40%; animation-duration:13s; animation-delay:1s;"
+>
+    ✧
+</div>
+
+<div
+    class="sparkle"
+    style="left:55%; animation-duration:11s; animation-delay:3s;"
+>
+    ✦
+</div>
+
+<div
+    class="sparkle"
+    style="left:68%; animation-duration:14s; animation-delay:5s;"
+>
+    ✧
+</div>
+
+<div
+    class="sparkle"
+    style="left:80%; animation-duration:10s; animation-delay:2s;"
+>
+    ✦
+</div>
+
+<div
+    class="sparkle"
+    style="left:92%; animation-duration:12s; animation-delay:4s;"
+>
+    ✧
+</div>
+
+
+<!-- ================================= -->
+<!-- MAIN CONTENT -->
+<!-- ================================= -->
+
+<main>
+
+    <!-- TITLE -->
+
+    <section class="title">
+
+        <div class="small">
+            A little something for you
+        </div>
+
+        <h1>
+            My Baby
+        </h1>
+
+        <p>
+            My favorite person. My asawa ko.
+        </p>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- LOVE LETTER -->
+    <!-- ================================= -->
+
+    <section class="letter">
+
+        <h2>
+            Para sa'yo
+        </h2>
+
+        <p>
+            <span class="highlight">
+                Mahal na mahal kita, baby.
+            </span>
+        </p>
+
+        <p>
+            I'm so lucky to have you. Sobrang thankful ako na
+            dumating ka sa buhay ko, and I hope you know how much
+            you mean to me. Hindi man tayo perfect and may mga
+            bad days din tayo, I still want us to keep choosing
+            each other and understanding each other.
+        </p>
+
+        <p>
+            I hope na kahit anong mangyari, we can still tell each
+            other our secrets and feelings about each other—
+            whether it's something good or something bad.
+            Gusto ko na comfortable tayo sa isa't isa, na pwede
+            nating sabihin kung may problema tayo, kung may
+            nasasaktan sa atin, or kahit ano pang nararamdaman natin.
+            Ayokong matakot tayong magsabi ng feelings natin just
+            because we're scared na baka mag-away tayo.
+        </p>
+
+        <p>
+            And baby, I love you so much, especially when you
+            always update me kapag natutulog ako or may ginagawa ako.
+
+            You probably don't realize how much those little
+            updates mean to me.
+
+            Kasi whenever I open my notifications and see a
+            message from you,
+
+            <span class="highlight">
+                napapangiti talaga ako.
+            </span>
+        </p>
+
+        <p>
+            Parang kahit hindi ako kasama sa ginagawa mo,
+            you still make me feel like I'm part of your day.
+
+            <span class="highlight">
+                It makes me feel important.
+            </span>
+        </p>
+
+        <p
+            style="
+                text-align:center;
+                font-family:Georgia,serif;
+                font-size:22px;
+                color:#b83267;
+            "
+        >
+            I'm so lucky to have you.
+        </p>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- FUNNY SECRET MESSAGE -->
+    <!-- ================================= -->
+
+    <section class="special">
+
+        <h2>
+            Okay, last na talaga 😭
+        </h2>
+
+        <p>
+            May isa pa akong sasabihin pero nakakahiya na
+            HAHAHAHAHA
+
+            <br>
+
+            So ayan, click mo na lang 😭
+        </p>
+
+        <button
+            class="secret-btn"
+            onclick="showSecret()"
+        >
+            Click this 😭
+        </button>
+
+        <div id="secret">
+
+            <p>
+                Ewan ko ba kung bakit ko pa ginawa 'to
+                HAHAHAHAHAHA pero gusto ko lang sabihin na...
+            </p>
+
+            <p>
+                <span class="highlight">
+                    mahal na mahal kita, baby.
+                </span>
+            </p>
+
+            <p>
+                Okay that's it. Nakakahiya na.
+
+                <br><br>
+
+                <b>
+                    Pwede mo nang isara 'to HAHAHAHAHA 😭
+                </b>
+            </p>
+
+            <!-- TWO LINE ENDING -->
+
+            <div class="ilabyuu">
+
+                <span class="first-line">
+                    ILABYUUUUUUUSOMUCHHHH
+                </span>
+
+                <span class="second-line">
+                    BABYYY
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ================================= -->
+<!-- FOOTER -->
+<!-- ================================= -->
+
+<footer>
+
+    <p>
+        Made with love, just for you.
+    </p>
+
+</footer>
+
+
+<!-- ================================= -->
+<!-- JAVASCRIPT -->
+<!-- ================================= -->
+
+<script>
+
+function openLetter() {
+
+    const welcome =
+        document.getElementById("welcome");
+
+    welcome.style.opacity = "0";
+
+    setTimeout(function() {
+
+        welcome.style.display = "none";
+
+    }, 1000);
+
+}
+
+
+function showSecret() {
+
+    const secret =
+        document.getElementById("secret");
+
+    if (secret.style.display === "block") {
+
+        secret.style.display = "none";
+
+    } else {
+
+        secret.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
